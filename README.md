@@ -2,7 +2,7 @@
 
 A [JSON-LD](https://www.w3.org/TR/json-ld11/) `<script type="application/ld+json">` extractor implemented as an [mq](https://github.com/harehare/mq) module.
 
-Markdown nodes can't hold HTML attributes, and `<script>` tags don't survive HTML-to-Markdown conversion at all. This module reads JSON-LD blocks straight out of the raw HTML string instead, via mq's built-in `css_text` selector and `json` module, so it works upstream of (or instead of) any Markdown conversion.
+Markdown nodes can't hold HTML attributes, and `<script>` tags don't survive HTML-to-Markdown conversion at all. This module reads JSON-LD blocks straight out of the raw HTML string instead, via the `html` module's `html_select` and `json` module, so it works upstream of (or instead of) any Markdown conversion.
 
 ## Features
 
@@ -89,7 +89,7 @@ mq -L . -I raw 'import "jsonld" | jsonld::jsonld_nodes(.) | map(fn(n): n["@type"
 
 ## Compatibility
 
-Requires [mq](https://github.com/harehare/mq) v0.5 or later, built with the (default-enabled) `css-selector` feature for `css_text`.
+Requires [mq](https://github.com/harehare/mq) v0.10.2 or later, built with the (default-enabled) `html-parse` feature for the `html` module.
 
 ## License
 

@@ -1,15 +1,16 @@
 # JSON-LD `<script type="application/ld+json">` extractor implemented in mq
 # https://www.w3.org/TR/json-ld11/
 #
-# Operates on the raw HTML string (not the Markdown AST) via mq's `css_text`
-# builtin, since converting to Markdown discards `<script>` tags entirely.
+# Operates on the raw HTML string (not the Markdown AST) via the `html` module's
+# `html_select`, since converting to Markdown discards `<script>` tags entirely.
 
 import "json"
+| import "html"
 
 # Returns the raw (unparsed) text content of every
 # `<script type="application/ld+json">` tag in `html`, in document order.
 def jsonld_extract(html):
-  css_text(html, "script[type=\"application/ld+json\"]")
+  html::html_select(html, "script[type=\"application/ld+json\"]") | map(html::html_text)
 end
 
 # Parses every JSON-LD script block in `html` and returns the resulting
